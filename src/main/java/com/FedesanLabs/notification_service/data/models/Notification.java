@@ -15,10 +15,12 @@ import static com.FedesanLabs.notification_service.data.enums.NotificationStatus
 @Entity
 @Table(
         name = "notifications",
-        uniqueConstraints = @UniqueConstraint(
-                name = "uk_notification_idempotency_key",
-                columnNames = "idempotency_key"
-        )
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_notification_client_idempotency",
+                        columnNames = {"client_id", "idempotency_key"}
+                )
+        }
 )
 @NoArgsConstructor
 @Getter
@@ -30,14 +32,8 @@ public class Notification {
     private String idempotencyKey;
     @Column(nullable = false)
     private String recipient;
-//    @ElementCollection
-//    @CollectionTable(
-//            name = "notification_statuses",
-//            joinColumns = @JoinColumn(name = "notification_id")
-//    )
-//    @Enumerated(EnumType.STRING)
-//    @OrderColumn(name = "position")
-//    @Column(name = "status", nullable = false)
+    @Column(name = "client_id", nullable = false, updatable = false)
+    private String clientId;
     @OneToMany(
             mappedBy = "notification",
             cascade = CascadeType.ALL,
@@ -47,10 +43,11 @@ public class Notification {
     @Id
     private UUID id = UUID.randomUUID();
 
-    public Notification(NotificationChannel channel, String idempotencyKey, String recipient) {
+    public Notification(NotificationChannel channel, String idempotencyKey, String recipient, String clientId) {
         this.channel = channel;
         this.idempotencyKey = idempotencyKey;
         this.recipient = recipient;
+        this.clientId = clientId;
         this.statuses = new ArrayList<>(List.of(
                 new NotificationStatusHistory(this, CREATED)
         ));

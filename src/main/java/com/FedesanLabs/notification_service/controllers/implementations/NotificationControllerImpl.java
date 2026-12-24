@@ -4,6 +4,7 @@ import com.FedesanLabs.notification_service.controllers.interfaces.NotificationC
 import com.FedesanLabs.notification_service.controllers.request.SendNotificationRequest;
 import com.FedesanLabs.notification_service.services.interfaces.NotificationService;
 import lombok.AllArgsConstructor;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.RestController;
 
 @AllArgsConstructor
@@ -13,7 +14,7 @@ public class NotificationControllerImpl implements NotificationController {
     private final NotificationService notificationService;
 
     @Override
-    public void sendNotification(SendNotificationRequest request) {
-        notificationService.sendNotification(request);
+    public void sendNotification(SendNotificationRequest request, Jwt jwt) {
+        notificationService.sendNotification(request, jwt.getSubject());
     }
 }

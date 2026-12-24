@@ -24,8 +24,8 @@ public class NotificationServiceImpl implements NotificationService {
     private final TransactionTemplate transactionTemplate;
 
     @Override
-    public void sendNotification(SendNotificationRequest request) {
-        Notification notification = createNotification(request);
+    public void sendNotification(SendNotificationRequest request, String clientId) {
+        Notification notification = createNotification(request, clientId);
         NotificationStatus result;
 
         try {
@@ -46,9 +46,9 @@ public class NotificationServiceImpl implements NotificationService {
         });
     }
 
-    private Notification createNotification(SendNotificationRequest request) {
+    private Notification createNotification(SendNotificationRequest request, String clientId) {
         return transactionTemplate.execute(_ -> {
-            Notification notification = new Notification(request.channel(), request.idempotencyKey(), request.recipient());
+            Notification notification = new Notification(request.channel(), request.idempotencyKey(), request.recipient(), clientId);
             notification.changeStatus(NotificationStatus.PENDING);
             return notificationRepository.save(notification);
         });

@@ -1,0 +1,7 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+DATABASE_HOST: localhost
+DATABASE_PORT: 3306

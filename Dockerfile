@@ -1,4 +1,5 @@
-FROM eclipse-temurin:24-jdk AS builder
+# Stage 1: Build
+FROM eclipse-temurin:25-jdk AS builder
 
 WORKDIR /app
 
@@ -13,7 +14,7 @@ COPY src/ src/
 RUN ./mvnw clean package -DskipTests -B
 
 # Stage 2: Runtime
-FROM eclipse-temurin:24-jre AS runtime
+FROM eclipse-temurin:25-jre AS runtime
 
 WORKDIR /app
 

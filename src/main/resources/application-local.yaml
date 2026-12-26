@@ -1,7 +1,16 @@
+DATABASE_HOST: localhost
+DATABASE_PORT: 3306
 spring:
   jpa:
     hibernate:
       ddl-auto: validate
     show-sql: true
-DATABASE_HOST: localhost
-DATABASE_PORT: 3306
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.oauth2.server.authorization: TRACE

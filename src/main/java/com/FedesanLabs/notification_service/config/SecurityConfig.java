@@ -27,14 +27,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/notifications"
+                                "/notifications/send"
                         )
-                        .hasAuthority("SCOPE_notifications.send")
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/notifications/**"
-                        )
-                        .hasAuthority("SCOPE_notifications.read")
+                        .hasAuthority("SCOPE_notifications:send")
                         .anyRequest().denyAll()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
